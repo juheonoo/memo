@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>기억해</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="screen home-screen active" id="homeScreen" aria-label="홈">
+      <section class="hero">
+        <h1>6월 14일 <span>일요일</span></h1>
+        <p class="quote">행복은 당신의 경험이 아닌<br />당신의 기억이다.</p>
+        <p class="author">— Oscar Wilde</p>
+      </section>
+
+      <section class="photo-story" aria-label="오늘의 사진">
+        <article class="hero-photo photo-main" aria-label="대표 기억 사진"></article>
+        <div class="photo-pair">
+          <article class="memory-photo photo-left" aria-label="기억 사진"></article>
+          <article class="memory-photo photo-right" aria-label="기억 사진"></article>
+        </div>
+      </section>
+
+      <button class="primary-action" type="button" id="writeBtn">오늘 기록하기</button>
+    </section>
+
+    <section class="screen record-screen" id="recordScreen" aria-label="모아보기">
+      <section class="calendar-card">
+        <div class="calendar-title">
+          <button class="month-btn prev-month" aria-label="이전 달" type="button">‹</button>
+          <h2>2026년 6월</h2>
+          <button class="month-btn next-month" aria-label="다음 달" type="button">›</button>
+        </div>
+        <button class="today-btn" id="todayBtn" type="button">오늘로 이동</button>
+
+        <div class="weekdays">
+          <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
+        </div>
+
+        <div class="calendar-grid">
+          <span></span><span>2</span><span>3</span><span>3</span><span>3</span><span>5</span><span></span>
+          <span>7</span><span class="has-photo">8</span><span>8</span><span>8</span><span>17</span><span class="has-photo">13</span><span class="has-photo">13</span>
+          <button class="selected" type="button">14</button><span>18</span><span class="has-photo">18</span><span class="has-photo">18</span><span class="has-photo">18</span><span class="has-photo">18</span><span class="has-photo">18</span>
+          <span>24</span><span>28</span><span>29</span><span>28</span><span>24</span><span>28</span><span>23</span>
+        </div>
+      </section>
+
+      <article class="memory-card">
+        <div class="record-head">
+          <h2>6월 14일 일요일</h2>
+          <button class="more-btn" aria-label="더보기" type="button">•••</button>
+        </div>
+
+        <div class="photo-strip record-photos">
+          <article class="memory-photo photo-main"></article>
+          <article class="memory-photo photo-left"></article>
+          <article class="memory-photo photo-right"></article>
+        </div>
+
+        <div class="record-text">
+          <p id="recordTitleText">오늘의 메뉴</p>
+          <strong id="recordMemo">밥이 맛있었다</strong>
+        </div>
+        <div class="meal-display" id="mealDisplay"></div>
+        <div class="empty-record" id="emptyRecord">
+          이 날짜에는 아직 기록이 없어.
+        </div>
+
+        <div class="record-actions">
+          <button id="likeBtn" aria-label="좋아요" type="button">♡</button>
+          <button id="shareBtn" aria-label="공유" type="button">↗</button>
+          <button id="editBtn" aria-label="수정" type="button">✎</button>
+        </div>
+      </article>
+    </section>
+
+    <nav class="tabbar" aria-label="하단 메뉴">
+      <button class="tab active" type="button" data-tab="home"><span class="ico home"></span><em>홈</em></button>
+      <button class="tab" type="button" data-tab="record"><span class="ico note"></span><em>모아보기</em></button>
+    </nav>
+
+    <div class="modal-backdrop" id="writeModal" aria-hidden="true">
+      <section class="write-modal" role="dialog" aria-modal="true" aria-label="기록 작성">
+        <h2>오늘의 기억</h2>
+        <input id="titleInput" type="text" placeholder="제목" value="오늘의 메뉴" />
+        <textarea id="memoInput" placeholder="기억을 적어줘">밥이 맛있었다</textarea>
+        <div class="meal-grid" aria-label="식사 기록">
+          <input id="breakfastInput" type="text" placeholder="아침 식사" />
+          <input id="lunchInput" type="text" placeholder="점심 식사" />
+          <input id="dinnerInput" type="text" placeholder="저녁 식사" />
+        </div>
+        <div class="photo-picker">
+          <label class="photo-pick-btn" for="photoInput">사진 선택</label>
+          <button class="photo-clear-btn" id="clearPhoto" type="button">사진 삭제</button>
+          <input id="photoInput" type="file" accept="image/*" multiple />
+          <div class="photo-preview" id="photoPreview" aria-label="선택한 사진 미리보기"></div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="cancelWrite">취소</button>
+          <button type="button" id="saveWrite">저장</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
